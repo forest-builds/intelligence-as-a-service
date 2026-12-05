@@ -1,0 +1,48 @@
+{
+ "name": "v0.1",
+ "seeds": [
+  0,
+  1,
+  2,
+  3,
+  4
+ ],
+ "n_dev": 600,
+ "n_eval": 300,
+ "difficulty_mix": {
+  "easy": 0.35,
+  "medium": 0.25,
+  "hard": 0.2,
+  "mixed": 0.2
+ },
+ "risk_mix": {
+  "low": 0.5,
+  "medium": 0.35,
+  "high": 0.15
+ },
+ "deadline_share": 0.2,
+ "deadline_ms": 1000,
+ "strategies": [
+  "A-static-pro",
+  "A-static-generalist",
+  "B-fixed-cascade",
+  "C-capability-aware",
+  "E-A-economic-claims",
+  "E-B-econ-verify-claims",
+  "E-C-learning",
+  "E-D-recursive",
+  "ORACLE"
+ ],
+ "reference": "A-static-pro",
+ "pricing_model": "per_item",
+ "run_drift": true,
+ "run_sensitivity": true,
+ "run_attribution": true,
+ "drift_n": 800,
+ "sensitivity_seeds": [
+  0,
+  1
+ ],
+ "sensitivity_n_dev": 300,
+ "sensitivity_n_eval": 200
+}

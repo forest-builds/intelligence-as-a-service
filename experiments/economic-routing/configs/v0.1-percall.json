@@ -1,0 +1,43 @@
+{
+ "name": "v0.1-percall",
+ "seeds": [
+  0,
+  1,
+  2,
+  3,
+  4
+ ],
+ "n_dev": 600,
+ "n_eval": 300,
+ "difficulty_mix": {
+  "easy": 0.35,
+  "medium": 0.25,
+  "hard": 0.2,
+  "mixed": 0.2
+ },
+ "risk_mix": {
+  "low": 0.5,
+  "medium": 0.35,
+  "high": 0.15
+ },
+ "deadline_share": 0.2,
+ "deadline_ms": 1000,
+ "strategies": [
+  "A-static-pro",
+  "E-C-learning",
+  "E-D-recursive",
+  "ORACLE"
+ ],
+ "reference": "A-static-pro",
+ "pricing_model": "per_call",
+ "run_drift": false,
+ "run_sensitivity": false,
+ "run_attribution": false,
+ "drift_n": 800,
+ "sensitivity_seeds": [
+  0,
+  1
+ ],
+ "sensitivity_n_dev": 300,
+ "sensitivity_n_eval": 200
+}

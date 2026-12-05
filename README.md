@@ -19,9 +19,41 @@ This lab builds the theory, math, tooling, and evidence base for answering that 
 | Case study | [GitHub issue triage](demos/github-issue-triage/) | Modeled, run through the tool |
 | Demos | [Research synthesis](demos/research-synthesis/) · [video script](demos/demo-video-script.md) | Protocol ready |
 | Benchmarks | [Domain benchmarks](benchmarks/) | Incoming |
+| **Economic intelligence (new)** | [`economic_intelligence/`](economic_intelligence/) · [experiment](experiments/economic-routing/) · [findings](docs/economic-intelligence/findings.md) | v0.1: working router, ledger, governor, 47 tests, measured benchmark |
 | Plan | [90-day roadmap](ROADMAP.md) | Live |
 
 > **The tool agrees with the theory.** `python evaluator/test_evaluate.py` reproduces the paper's §6 worked example exactly (CE 33.3×, leverage $80/h, nonuse penalty $426.50). The framework isn't just prose — it computes.
+
+---
+
+## Extension: the economic intelligence layer (working name: Proof of Productivity)
+
+Cognitive efficiency asks how well one workflow converts machine cognition into validated value. The extension
+asks the next question: **when autonomous agents buy computational work from each other, can allocation improve
+through accumulated, verified economic evidence?** Payment rails (x402 and similar) settle transactions. They do
+not establish that productive value was created.
+
+v0.1 is a small, fully local vertical slice: a principal submits a budgeted task. An economic router discovers
+priced capabilities (honest, mediocre, deceptive, overpriced, flaky and unauthorized), picks a strategy, and
+buys verification only when the expected loss justifies it. A deterministic verifier signs the outcome, a
+double-entry ledger settles it, and the router learns only from signed evidence. No API keys, no blockchain, no real money.
+
+**Measured on held-out tasks (synthetic market, perfect verifier, 5 seeds):** the learning economic router reaches
+100% success at **−25.4% cost per verified success** vs the strongest static configuration; with bounded recursive
+delegation, **−29.3%**, with zero harmful deliveries. Routers that trust supplier *claims* are worse than static
+(they buy the trap seller every time). The advantage **reverses** when supplier prices converge or verification gets
+expensive, and about 64% of the remaining gap to the oracle is verification spending. Details, CIs and negative
+results: [findings](docs/economic-intelligence/findings.md) · [report](experiments/economic-routing/results/v0.1/report.md).
+
+```bash
+pip install -r requirements.txt && python -m pytest -q tests
+python -m economic_intelligence.experiment      # reproduces results/v0.1 in ~50 s
+```
+
+Design docs: [architecture](docs/economic-intelligence/architecture.md) · [economic model](docs/economic-intelligence/economic-model.md) ·
+[hypotheses](docs/economic-intelligence/hypotheses.md) · [threat model](docs/economic-intelligence/threat-model.md) ·
+[constitution](docs/economic-intelligence/constitution.md) · [prior art (verified)](docs/economic-intelligence/research-landscape.md) ·
+[decision log](docs/economic-intelligence/decision-log.md) · [roadmap](docs/economic-intelligence/roadmap.md)
 
 ---
 
