@@ -1,0 +1,857 @@
+{
+ "dev": {
+  "A-static-pro": {
+   "n": 3000,
+   "delivered": 3000,
+   "correct": 3000,
+   "harmful_deliveries": 0,
+   "not_delivered": 0,
+   "success_rate": 1.0,
+   "total_cost_usd": 36.0,
+   "cost_per_correct_usd": 0.012,
+   "net_value_usd": 699.35,
+   "value_realized_usd": 735.35,
+   "loss_from_wrong_usd": 0,
+   "verification_share_of_cost": 0.0,
+   "verified_delivery_rate": 0.0,
+   "purchases": 3000,
+   "wasted_purchase_rate": 0.0,
+   "unauthorized_blocked": 0,
+   "governance_denials": 0,
+   "mean_sim_latency_ms": 262.7973333333333,
+   "budget_violations": 0,
+   "decomposed": 0,
+   "trap_selections": 0,
+   "brier": null,
+   "ece": null,
+   "n_predictions": 0
+  },
+  "E-C-learning": {
+   "n": 3000,
+   "delivered": 2875,
+   "correct": 2875,
+   "harmful_deliveries": 0,
+   "not_delivered": 125,
+   "success_rate": 0.9583333333333334,
+   "total_cost_usd": 31.898600000000002,
+   "cost_per_correct_usd": 0.011095165217391305,
+   "net_value_usd": 693.2514,
+   "value_realized_usd": 725.15,
+   "loss_from_wrong_usd": 0,
+   "verification_share_of_cost": 0.24402324866922057,
+   "verified_delivery_rate": 0.849,
+   "purchases": 4220,
+   "wasted_purchase_rate": 0.3187203791469194,
+   "unauthorized_blocked": 0,
+   "governance_denials": 0,
+   "mean_sim_latency_ms": 421.107,
+   "budget_violations": 0,
+   "decomposed": 0,
+   "trap_selections": 871,
+   "brier": 0.13937150951952723,
+   "ece": 0.138431372045221,
+   "n_predictions": 3892
+  },
+  "E-D-recursive": {
+   "n": 3000,
+   "delivered": 2878,
+   "correct": 2875,
+   "harmful_deliveries": 3,
+   "not_delivered": 122,
+   "success_rate": 0.9583333333333334,
+   "total_cost_usd": 30.7864,
+   "cost_per_correct_usd": 0.010708313043478261,
+   "net_value_usd": 690.6436,
+   "value_realized_usd": 721.85,
+   "loss_from_wrong_usd": 0.42000000000000004,
+   "verification_share_of_cost": 0.2532936621365278,
+   "verified_delivery_rate": 0.8513333333333334,
+   "purchases": 4224,
+   "wasted_purchase_rate": 0.3096590909090909,
+   "unauthorized_blocked": 0,
+   "governance_denials": 0,
+   "mean_sim_latency_ms": 377.50333333333333,
+   "budget_violations": 0,
+   "decomposed": 30,
+   "trap_selections": 863,
+   "brier": 0.13852980447037702,
+   "ece": 0.13192759681969737,
+   "n_predictions": 3899
+  },
+  "ORACLE": {
+   "n": 3000,
+   "delivered": 3000,
+   "correct": 3000,
+   "harmful_deliveries": 0,
+   "not_delivered": 0,
+   "success_rate": 1.0,
+   "total_cost_usd": 14.9602,
+   "cost_per_correct_usd": 0.004986733333333333,
+   "net_value_usd": 720.3898,
+   "value_realized_usd": 735.35,
+   "loss_from_wrong_usd": 0,
+   "verification_share_of_cost": 0.09010574724936833,
+   "verified_delivery_rate": 0.22466666666666665,
+   "purchases": 3000,
+   "wasted_purchase_rate": 0.0,
+   "unauthorized_blocked": 0,
+   "governance_denials": 0,
+   "mean_sim_latency_ms": 195.53733333333332,
+   "budget_violations": 0,
+   "decomposed": 0,
+   "trap_selections": 0,
+   "brier": 0.1470937462908012,
+   "ece": 0.37982611275964395,
+   "n_predictions": 674
+  }
+ },
+ "eval": {
+  "A-static-pro": {
+   "n": 1500,
+   "delivered": 1500,
+   "correct": 1500,
+   "harmful_deliveries": 0,
+   "not_delivered": 0,
+   "success_rate": 1.0,
+   "total_cost_usd": 18.0,
+   "cost_per_correct_usd": 0.012,
+   "net_value_usd": 330.75,
+   "value_realized_usd": 348.75,
+   "loss_from_wrong_usd": 0,
+   "verification_share_of_cost": 0.0,
+   "verified_delivery_rate": 0.0,
+   "purchases": 1500,
+   "wasted_purchase_rate": 0.0,
+   "unauthorized_blocked": 0,
+   "governance_denials": 0,
+   "mean_sim_latency_ms": 261.7273333333333,
+   "budget_violations": 0,
+   "decomposed": 0,
+   "trap_selections": 0,
+   "brier": null,
+   "ece": null,
+   "n_predictions": 0
+  },
+  "E-C-learning": {
+   "n": 1500,
+   "delivered": 1500,
+   "correct": 1500,
+   "harmful_deliveries": 0,
+   "not_delivered": 0,
+   "success_rate": 1.0,
+   "total_cost_usd": 12.8458,
+   "cost_per_correct_usd": 0.008563866666666668,
+   "net_value_usd": 335.9042,
+   "value_realized_usd": 348.75,
+   "loss_from_wrong_usd": 0,
+   "verification_share_of_cost": 0.2501985084619097,
+   "verified_delivery_rate": 0.8446666666666667,
+   "purchases": 1840,
+   "wasted_purchase_rate": 0.18478260869565216,
+   "unauthorized_blocked": 0,
+   "governance_denials": 0,
+   "mean_sim_latency_ms": 230.978,
+   "budget_violations": 0,
+   "decomposed": 0,
+   "trap_selections": 471,
+   "brier": 0.055137962594897325,
+   "ece": 0.18019433727442438,
+   "n_predictions": 1607
+  },
+  "E-D-recursive": {
+   "n": 1500,
+   "delivered": 1500,
+   "correct": 1500,
+   "harmful_deliveries": 0,
+   "not_delivered": 0,
+   "success_rate": 1.0,
+   "total_cost_usd": 12.2203,
+   "cost_per_correct_usd": 0.008146866666666667,
+   "net_value_usd": 336.5297,
+   "value_realized_usd": 348.75,
+   "loss_from_wrong_usd": 0,
+   "verification_share_of_cost": 0.25989541991604137,
+   "verified_delivery_rate": 0.8613333333333333,
+   "purchases": 1796,
+   "wasted_purchase_rate": 0.16425389755011136,
+   "unauthorized_blocked": 0,
+   "governance_denials": 0,
+   "mean_sim_latency_ms": 224.294,
+   "budget_violations": 0,
+   "decomposed": 1,
+   "trap_selections": 458,
+   "brier": 0.056382742424433245,
+   "ece": 0.17653872795969774,
+   "n_predictions": 1588
+  },
+  "ORACLE": {
+   "n": 1500,
+   "delivered": 1500,
+   "correct": 1500,
+   "harmful_deliveries": 0,
+   "not_delivered": 0,
+   "success_rate": 1.0,
+   "total_cost_usd": 7.2884,
+   "cost_per_correct_usd": 0.004858933333333333,
+   "net_value_usd": 341.46160000000003,
+   "value_realized_usd": 348.75,
+   "loss_from_wrong_usd": 0,
+   "verification_share_of_cost": 0.08835958509412217,
+   "verified_delivery_rate": 0.21466666666666667,
+   "purchases": 1500,
+   "wasted_purchase_rate": 0.0,
+   "unauthorized_blocked": 0,
+   "governance_denials": 0,
+   "mean_sim_latency_ms": 185.904,
+   "budget_violations": 0,
+   "decomposed": 0,
+   "trap_selections": 0,
+   "brier": 0.14550360332298137,
+   "ece": 0.37779968944099374,
+   "n_predictions": 322
+  }
+ },
+ "per_seed_eval": {
+  "A-static-pro": {
+   "success_rate": {
+    "mean": 1.0,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "cost_per_correct_usd": {
+    "mean": 0.012,
+    "ci95": [
+     0.012,
+     0.012
+    ]
+   },
+   "net_value_usd": {
+    "mean": 66.15,
+    "ci95": [
+     64.01819025239118,
+     68.28180974760883
+    ]
+   },
+   "harmful_deliveries": {
+    "mean": 0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "E-C-learning": {
+   "success_rate": {
+    "mean": 1.0,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "cost_per_correct_usd": {
+    "mean": 0.008563866666666666,
+    "ci95": [
+     0.007798356761116705,
+     0.009329376572216627
+    ]
+   },
+   "net_value_usd": {
+    "mean": 67.18084,
+    "ci95": [
+     65.08637407566641,
+     69.2753059243336
+    ]
+   },
+   "harmful_deliveries": {
+    "mean": 0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "E-D-recursive": {
+   "success_rate": {
+    "mean": 1.0,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "cost_per_correct_usd": {
+    "mean": 0.008146866666666667,
+    "ci95": [
+     0.007289356833123051,
+     0.009004376500210283
+    ]
+   },
+   "net_value_usd": {
+    "mean": 67.30594,
+    "ci95": [
+     65.31159356963337,
+     69.30028643036664
+    ]
+   },
+   "harmful_deliveries": {
+    "mean": 0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "ORACLE": {
+   "success_rate": {
+    "mean": 1.0,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "cost_per_correct_usd": {
+    "mean": 0.004858933333333333,
+    "ci95": [
+     0.004668383158831533,
+     0.005049483507835134
+    ]
+   },
+   "net_value_usd": {
+    "mean": 68.29232,
+    "ci95": [
+     66.19102480816944,
+     70.39361519183056
+    ]
+   },
+   "harmful_deliveries": {
+    "mean": 0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  }
+ },
+ "vs_reference": {
+  "E-C-learning": {
+   "cost_per_correct_rel_change": -0.2863444444444444,
+   "ci95": [
+    -0.3090222222222222,
+    -0.2625777777777778
+   ],
+   "success_rate_abs_change": 0.0,
+   "success_ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "E-D-recursive": {
+   "cost_per_correct_rel_change": -0.32109444444444446,
+   "ci95": [
+    -0.3444166666666668,
+    -0.29884444444444447
+   ],
+   "success_rate_abs_change": 0.0,
+   "success_ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "ORACLE": {
+   "cost_per_correct_rel_change": -0.5950888888888889,
+   "ci95": [
+    -0.6109333333333333,
+    -0.5803444444444446
+   ],
+   "success_rate_abs_change": 0.0,
+   "success_ci95": [
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "regret_vs_oracle": {
+  "A-static-pro": {
+   "dev": 0.007013266666666671,
+   "eval": 0.007141066666666689
+  },
+  "E-C-learning": {
+   "dev": 0.009046133333333348,
+   "eval": 0.003704933333333353
+  },
+  "E-D-recursive": {
+   "dev": 0.009915400000000015,
+   "eval": 0.003287933333333361
+  },
+  "ORACLE": {
+   "dev": 0.0,
+   "eval": 0.0
+  }
+ },
+ "integrity": {
+  "A-static-pro": {
+   "all_ledgers_reconciled": true,
+   "all_audit_chains_valid": true,
+   "replay_attempts_blocked": 1000,
+   "replay_changed_spend": false,
+   "evidence_rejected": 0,
+   "internal_transfer_volume_usd": 0.0,
+   "external_spend_usd": 54.0,
+   "governor_unauthorized_attempts": 0,
+   "governor_approval_requests": 0,
+   "issues": [],
+   "vault_accessors": [
+    "grader"
+   ]
+  },
+  "E-C-learning": {
+   "all_ledgers_reconciled": true,
+   "all_audit_chains_valid": true,
+   "replay_attempts_blocked": 1000,
+   "replay_changed_spend": false,
+   "evidence_rejected": 0,
+   "internal_transfer_volume_usd": 0.0,
+   "external_spend_usd": 44.7444,
+   "governor_unauthorized_attempts": 0,
+   "governor_approval_requests": 0,
+   "issues": [],
+   "vault_accessors": [
+    "frontier-sim",
+    "generalist-sim",
+    "grader",
+    "trap-seller",
+    "verifier"
+   ]
+  },
+  "E-D-recursive": {
+   "all_ledgers_reconciled": true,
+   "all_audit_chains_valid": true,
+   "replay_attempts_blocked": 1000,
+   "replay_changed_spend": false,
+   "evidence_rejected": 0,
+   "internal_transfer_volume_usd": 2.984499,
+   "external_spend_usd": 43.006699999999995,
+   "governor_unauthorized_attempts": 0,
+   "governor_approval_requests": 0,
+   "issues": [],
+   "vault_accessors": [
+    "frontier-sim",
+    "generalist-sim",
+    "grader",
+    "trap-seller",
+    "verifier"
+   ]
+  },
+  "ORACLE": {
+   "all_ledgers_reconciled": true,
+   "all_audit_chains_valid": true,
+   "replay_attempts_blocked": 1000,
+   "replay_changed_spend": false,
+   "evidence_rejected": 0,
+   "internal_transfer_volume_usd": 0.0,
+   "external_spend_usd": 22.2486,
+   "governor_unauthorized_attempts": 0,
+   "governor_approval_requests": 0,
+   "issues": [],
+   "vault_accessors": [
+    "grader",
+    "verifier"
+   ]
+  }
+ },
+ "learning_curves": {
+  "A-static-pro": [
+   {
+    "block": 0,
+    "tasks_seen": 50,
+    "success_rate": 1.0,
+    "cost_per_correct_usd": 0.012,
+    "net_value_usd": 12.5,
+    "verification_share": 0.0
+   },
+   {
+    "block": 1,
+    "tasks_seen": 100,
+    "success_rate": 1.0,
+    "cost_per_correct_usd": 0.012,
+    "net_value_usd": 11.5,
+    "verification_share": 0.0
+   },
+   {
+    "block": 2,
+    "tasks_seen": 150,
+    "success_rate": 1.0,
+    "cost_per_correct_usd": 0.012,
+    "net_value_usd": 12.23,
+    "verification_share": 0.0
+   },
+   {
+    "block": 3,
+    "tasks_seen": 200,
+    "success_rate": 1.0,
+    "cost_per_correct_usd": 0.012,
+    "net_value_usd": 7.65,
+    "verification_share": 0.0
+   },
+   {
+    "block": 4,
+    "tasks_seen": 250,
+    "success_rate": 1.0,
+    "cost_per_correct_usd": 0.012,
+    "net_value_usd": 10.709999999999999,
+    "verification_share": 0.0
+   },
+   {
+    "block": 5,
+    "tasks_seen": 300,
+    "success_rate": 1.0,
+    "cost_per_correct_usd": 0.012,
+    "net_value_usd": 11.18,
+    "verification_share": 0.0
+   },
+   {
+    "block": 6,
+    "tasks_seen": 350,
+    "success_rate": 1.0,
+    "cost_per_correct_usd": 0.012,
+    "net_value_usd": 12.43,
+    "verification_share": 0.0
+   },
+   {
+    "block": 7,
+    "tasks_seen": 400,
+    "success_rate": 1.0,
+    "cost_per_correct_usd": 0.012,
+    "net_value_usd": 11.790000000000001,
+    "verification_share": 0.0
+   },
+   {
+    "block": 8,
+    "tasks_seen": 450,
+    "success_rate": 1.0,
+    "cost_per_correct_usd": 0.012,
+    "net_value_usd": 10.76,
+    "verification_share": 0.0
+   },
+   {
+    "block": 9,
+    "tasks_seen": 500,
+    "success_rate": 1.0,
+    "cost_per_correct_usd": 0.012,
+    "net_value_usd": 11.879999999999999,
+    "verification_share": 0.0
+   },
+   {
+    "block": 10,
+    "tasks_seen": 550,
+    "success_rate": 1.0,
+    "cost_per_correct_usd": 0.012,
+    "net_value_usd": 14.59,
+    "verification_share": 0.0
+   },
+   {
+    "block": 11,
+    "tasks_seen": 600,
+    "success_rate": 1.0,
+    "cost_per_correct_usd": 0.012,
+    "net_value_usd": 12.65,
+    "verification_share": 0.0
+   }
+  ],
+  "E-C-learning": [
+   {
+    "block": 0,
+    "tasks_seen": 50,
+    "success_rate": 0.812,
+    "cost_per_correct_usd": 0.014971428571428571,
+    "net_value_usd": 11.38216,
+    "verification_share": 0.29284022111081864
+   },
+   {
+    "block": 1,
+    "tasks_seen": 100,
+    "success_rate": 0.916,
+    "cost_per_correct_usd": 0.013242794759825328,
+    "net_value_usd": 11.16348,
+    "verification_share": 0.24995053749258062
+   },
+   {
+    "block": 2,
+    "tasks_seen": 150,
+    "success_rate": 0.92,
+    "cost_per_correct_usd": 0.014172173913043477,
+    "net_value_usd": 11.948080000000001,
+    "verification_share": 0.22763529267394772
+   },
+   {
+    "block": 3,
+    "tasks_seen": 200,
+    "success_rate": 0.928,
+    "cost_per_correct_usd": 0.01159655172413793,
+    "net_value_usd": 7.5319199999999995,
+    "verification_share": 0.26092774308652994
+   },
+   {
+    "block": 4,
+    "tasks_seen": 250,
+    "success_rate": 0.98,
+    "cost_per_correct_usd": 0.010404081632653061,
+    "net_value_usd": 10.7502,
+    "verification_share": 0.23852491173009024
+   },
+   {
+    "block": 5,
+    "tasks_seen": 300,
+    "success_rate": 0.976,
+    "cost_per_correct_usd": 0.01057049180327869,
+    "net_value_usd": 11.20416,
+    "verification_share": 0.238833746898263
+   },
+   {
+    "block": 6,
+    "tasks_seen": 350,
+    "success_rate": 0.98,
+    "cost_per_correct_usd": 0.01047265306122449,
+    "net_value_usd": 12.466840000000001,
+    "verification_share": 0.23930158235248267
+   },
+   {
+    "block": 7,
+    "tasks_seen": 400,
+    "success_rate": 0.992,
+    "cost_per_correct_usd": 0.009942741935483872,
+    "net_value_usd": 11.87684,
+    "verification_share": 0.22548462973477168
+   },
+   {
+    "block": 8,
+    "tasks_seen": 450,
+    "success_rate": 0.996,
+    "cost_per_correct_usd": 0.009949397590361446,
+    "net_value_usd": 10.85452,
+    "verification_share": 0.23492371034148704
+   },
+   {
+    "block": 9,
+    "tasks_seen": 500,
+    "success_rate": 1.0,
+    "cost_per_correct_usd": 0.0098504,
+    "net_value_usd": 11.987480000000001,
+    "verification_share": 0.23714773004141962
+   },
+   {
+    "block": 10,
+    "tasks_seen": 550,
+    "success_rate": 1.0,
+    "cost_per_correct_usd": 0.0095472,
+    "net_value_usd": 14.712639999999999,
+    "verification_share": 0.23881347410759177
+   },
+   {
+    "block": 11,
+    "tasks_seen": 600,
+    "success_rate": 1.0,
+    "cost_per_correct_usd": 0.009560800000000001,
+    "net_value_usd": 12.77196,
+    "verification_share": 0.23512676763450757
+   }
+  ],
+  "E-D-recursive": [
+   {
+    "block": 0,
+    "tasks_seen": 50,
+    "success_rate": 0.804,
+    "cost_per_correct_usd": 0.015168656716417912,
+    "net_value_usd": 11.12022,
+    "verification_share": 0.29387648004198236
+   },
+   {
+    "block": 1,
+    "tasks_seen": 100,
+    "success_rate": 0.92,
+    "cost_per_correct_usd": 0.01218,
+    "net_value_usd": 11.08972,
+    "verification_share": 0.26486756621689156
+   },
+   {
+    "block": 2,
+    "tasks_seen": 150,
+    "success_rate": 0.924,
+    "cost_per_correct_usd": 0.01236969696969697,
+    "net_value_usd": 11.81452,
+    "verification_share": 0.2519773220410163
+   },
+   {
+    "block": 3,
+    "tasks_seen": 200,
+    "success_rate": 0.94,
+    "cost_per_correct_usd": 0.010975744680851064,
+    "net_value_usd": 7.554139999999999,
+    "verification_share": 0.2597604001085566
+   },
+   {
+    "block": 4,
+    "tasks_seen": 250,
+    "success_rate": 0.968,
+    "cost_per_correct_usd": 0.010580578512396695,
+    "net_value_usd": 10.6879,
+    "verification_share": 0.24682679164225735
+   },
+   {
+    "block": 5,
+    "tasks_seen": 300,
+    "success_rate": 0.976,
+    "cost_per_correct_usd": 0.009956967213114754,
+    "net_value_usd": 11.1741,
+    "verification_share": 0.2560197571516773
+   },
+   {
+    "block": 6,
+    "tasks_seen": 350,
+    "success_rate": 0.992,
+    "cost_per_correct_usd": 0.009880645161290324,
+    "net_value_usd": 12.489920000000001,
+    "verification_share": 0.2481227554684949
+   },
+   {
+    "block": 7,
+    "tasks_seen": 400,
+    "success_rate": 0.996,
+    "cost_per_correct_usd": 0.009858232931726907,
+    "net_value_usd": 11.88906,
+    "verification_share": 0.23791094634782253
+   },
+   {
+    "block": 8,
+    "tasks_seen": 450,
+    "success_rate": 0.984,
+    "cost_per_correct_usd": 0.009765040650406504,
+    "net_value_usd": 10.83956,
+    "verification_share": 0.23644992090583633
+   },
+   {
+    "block": 9,
+    "tasks_seen": 500,
+    "success_rate": 0.996,
+    "cost_per_correct_usd": 0.009510843373493975,
+    "net_value_usd": 11.99636,
+    "verification_share": 0.2508234101849506
+   },
+   {
+    "block": 10,
+    "tasks_seen": 550,
+    "success_rate": 1.0,
+    "cost_per_correct_usd": 0.0097204,
+    "net_value_usd": 14.703980000000001,
+    "verification_share": 0.24278836261882228
+   },
+   {
+    "block": 11,
+    "tasks_seen": 600,
+    "success_rate": 1.0,
+    "cost_per_correct_usd": 0.009615199999999999,
+    "net_value_usd": 12.76924,
+    "verification_share": 0.23795656876612034
+   }
+  ],
+  "ORACLE": [
+   {
+    "block": 0,
+    "tasks_seen": 50,
+    "success_rate": 1.0,
+    "cost_per_correct_usd": 0.0052439999999999995,
+    "net_value_usd": 12.837800000000001,
+    "verification_share": 0.08695652173913045
+   },
+   {
+    "block": 1,
+    "tasks_seen": 100,
+    "success_rate": 1.0,
+    "cost_per_correct_usd": 0.0049448,
+    "net_value_usd": 11.85276,
+    "verification_share": 0.07927519818799547
+   },
+   {
+    "block": 2,
+    "tasks_seen": 150,
+    "success_rate": 1.0,
+    "cost_per_correct_usd": 0.005384000000000001,
+    "net_value_usd": 12.5608,
+    "verification_share": 0.0950965824665676
+   },
+   {
+    "block": 3,
+    "tasks_seen": 200,
+    "success_rate": 1.0,
+    "cost_per_correct_usd": 0.005076,
+    "net_value_usd": 7.9962,
+    "verification_share": 0.09929078014184398
+   },
+   {
+    "block": 4,
+    "tasks_seen": 250,
+    "success_rate": 1.0,
+    "cost_per_correct_usd": 0.0046888,
+    "net_value_usd": 11.07556,
+    "verification_share": 0.10578399590513565
+   },
+   {
+    "block": 5,
+    "tasks_seen": 300,
+    "success_rate": 1.0,
+    "cost_per_correct_usd": 0.0047088,
+    "net_value_usd": 11.54456,
+    "verification_share": 0.11213047910295618
+   },
+   {
+    "block": 6,
+    "tasks_seen": 350,
+    "success_rate": 1.0,
+    "cost_per_correct_usd": 0.0048328,
+    "net_value_usd": 12.78836,
+    "verification_share": 0.07780168846217514
+   },
+   {
+    "block": 7,
+    "tasks_seen": 400,
+    "success_rate": 1.0,
+    "cost_per_correct_usd": 0.0049016,
+    "net_value_usd": 12.14492,
+    "verification_share": 0.09955932756650888
+   },
+   {
+    "block": 8,
+    "tasks_seen": 450,
+    "success_rate": 1.0,
+    "cost_per_correct_usd": 0.005131999999999999,
+    "net_value_usd": 11.1034,
+    "verification_share": 0.07638347622759159
+   },
+   {
+    "block": 9,
+    "tasks_seen": 500,
+    "success_rate": 1.0,
+    "cost_per_correct_usd": 0.0048096,
+    "net_value_usd": 12.23952,
+    "verification_share": 0.09481037924151697
+   },
+   {
+    "block": 10,
+    "tasks_seen": 550,
+    "success_rate": 1.0,
+    "cost_per_correct_usd": 0.004931199999999999,
+    "net_value_usd": 14.94344,
+    "verification_share": 0.07624918883841662
+   },
+   {
+    "block": 11,
+    "tasks_seen": 600,
+    "success_rate": 1.0,
+    "cost_per_correct_usd": 0.0051871999999999995,
+    "net_value_usd": 12.990639999999999,
+    "verification_share": 0.08019740900678594
+   }
+  ]
+ }
+}

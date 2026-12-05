@@ -1,0 +1,68 @@
+{
+ "experiment": "v0.1",
+ "config_path": "experiments/economic-routing/configs/v0.1.json",
+ "config": {
+  "name": "v0.1",
+  "seeds": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "n_dev": 600,
+  "n_eval": 300,
+  "difficulty_mix": {
+   "easy": 0.35,
+   "medium": 0.25,
+   "hard": 0.2,
+   "mixed": 0.2
+  },
+  "risk_mix": {
+   "low": 0.5,
+   "medium": 0.35,
+   "high": 0.15
+  },
+  "deadline_share": 0.2,
+  "deadline_ms": 1000,
+  "strategies": [
+   "A-static-pro",
+   "A-static-generalist",
+   "B-fixed-cascade",
+   "C-capability-aware",
+   "E-A-economic-claims",
+   "E-B-econ-verify-claims",
+   "E-C-learning",
+   "E-D-recursive",
+   "ORACLE"
+  ],
+  "reference": "A-static-pro",
+  "pricing_model": "per_item",
+  "run_drift": true,
+  "run_sensitivity": true,
+  "run_attribution": true,
+  "drift_n": 800,
+  "sensitivity_seeds": [
+   0,
+   1
+  ],
+  "sensitivity_n_dev": 300,
+  "sensitivity_n_eval": 200
+ },
+ "config_sha256": "76a1c69e63a591318d4b9061a09126e09f886d390e426c55c0e7a62fee14b0a3",
+ "git_commit": "62f55620210b84f95b11f397af9e34203f85fc75",
+ "git_dirty": true,
+ "python": "3.13.18",
+ "pydantic": "2.13.5",
+ "platform": "Linux-6.18.44-fc-v1252-x86_64-with-glibc2.39",
+ "schema_version": "0.1.0",
+ "router_version": "0.1.0",
+ "execution_modes": {
+  "deterministic": "real local solvers",
+  "simulated": "generalist-sim, frontier-sim, bargain-oracle (synthetic quality)",
+  "live": "none"
+ },
+ "prices": "synthetic SIM-USD (see capabilities.MarketConfig, verification.VERIFIER_PRICES, experiment.RISK)",
+ "started_utc": "2026-12-05T22:28:39Z",
+ "runtime_s": 44.3
+}

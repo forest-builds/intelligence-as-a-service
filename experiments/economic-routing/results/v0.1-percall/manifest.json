@@ -1,0 +1,63 @@
+{
+ "experiment": "v0.1-percall",
+ "config_path": "experiments/economic-routing/configs/v0.1-percall.json",
+ "config": {
+  "name": "v0.1-percall",
+  "seeds": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "n_dev": 600,
+  "n_eval": 300,
+  "difficulty_mix": {
+   "easy": 0.35,
+   "medium": 0.25,
+   "hard": 0.2,
+   "mixed": 0.2
+  },
+  "risk_mix": {
+   "low": 0.5,
+   "medium": 0.35,
+   "high": 0.15
+  },
+  "deadline_share": 0.2,
+  "deadline_ms": 1000,
+  "strategies": [
+   "A-static-pro",
+   "E-C-learning",
+   "E-D-recursive",
+   "ORACLE"
+  ],
+  "reference": "A-static-pro",
+  "pricing_model": "per_call",
+  "run_drift": false,
+  "run_sensitivity": false,
+  "run_attribution": false,
+  "drift_n": 800,
+  "sensitivity_seeds": [
+   0,
+   1
+  ],
+  "sensitivity_n_dev": 300,
+  "sensitivity_n_eval": 200
+ },
+ "config_sha256": "18bc5e2ef874e47217a0c2cefc0293b8e68ccc8dec34d47dff7148a132793157",
+ "git_commit": "62f55620210b84f95b11f397af9e34203f85fc75",
+ "git_dirty": true,
+ "python": "3.13.18",
+ "pydantic": "2.13.5",
+ "platform": "Linux-6.18.44-fc-v1252-x86_64-with-glibc2.39",
+ "schema_version": "0.1.0",
+ "router_version": "0.1.0",
+ "execution_modes": {
+  "deterministic": "real local solvers",
+  "simulated": "generalist-sim, frontier-sim, bargain-oracle (synthetic quality)",
+  "live": "none"
+ },
+ "prices": "synthetic SIM-USD (see capabilities.MarketConfig, verification.VERIFIER_PRICES, experiment.RISK)",
+ "started_utc": "2026-12-05T22:29:23Z",
+ "runtime_s": 10.1
+}
