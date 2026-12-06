@@ -82,3 +82,20 @@ appended and never rewritten.
 - `OracleEstimator` uses success rates measured offline by brute force (60 tasks per cell). Routers under
   evaluation never see it. It defines regret and an approximate upper bound. It is not a perfect oracle: the
   table is estimated, and verification decisions still follow the ENV rule.
+
+## ADR-012: One repository, adapters only (2026-12-06)
+Everything lives in this repo, with no forks and no vendored copies. Sibling repositories are read only. Their
+output enters through thin adapters (`adapters/archetype.py`), and their patterns are re-implemented natively.
+External catalog entries are `execution_mode=external` and can never be executed or paid.
+
+## ADR-013: False-pass-aware routing assumes one wrong item
+φ = (n−k)/n is exact for a seller that corrupts a single item and conservative for honest noise. The perfect
+verifier stays the default (`assume_perfect_verifier=True`), so v0.1 numbers reproduce bit for bit.
+
+## ADR-014: Escrow is an option, not the default
+Pay-on-delivery stays the main path. Escrow (`terms=escrow_on_verification`) voids a purchase that fails
+verification. x402 support is a testnet-only object builder. No wallet, signer or funds exist in this repository.
+
+## ADR-015: The live model is gated and excluded from results
+`live.py` needs an explicit environment opt-in, an API key and a USD cap. Reported results never use it. The
+executor still settles the quoted price rather than metered cost, which is a known TODO.

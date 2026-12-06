@@ -1,0 +1,49 @@
+strategy,label,tasks_seen,success_rate,cost_per_correct
+A-static-pro,Static: best specialist,50,1.0,0.009408
+A-static-pro,Static: best specialist,100,1.0,0.009728
+A-static-pro,Static: best specialist,150,1.0,0.009056
+A-static-pro,Static: best specialist,200,1.0,0.009632
+A-static-pro,Static: best specialist,250,1.0,0.009408
+A-static-pro,Static: best specialist,300,1.0,0.009504
+A-static-pro,Static: best specialist,350,1.0,0.009872
+A-static-pro,Static: best specialist,400,1.0,0.009664
+A-static-pro,Static: best specialist,450,1.0,0.009448
+A-static-pro,Static: best specialist,500,1.0,0.009752
+A-static-pro,Static: best specialist,550,1.0,0.009936
+A-static-pro,Static: best specialist,600,1.0,0.009856
+E-C-learning,Learning economic router,50,0.864,0.012444
+E-C-learning,Learning economic router,100,0.936,0.010371
+E-C-learning,Learning economic router,150,0.94,0.010555
+E-C-learning,Learning economic router,200,0.948,0.009314
+E-C-learning,Learning economic router,250,0.992,0.008543
+E-C-learning,Learning economic router,300,0.972,0.008498
+E-C-learning,Learning economic router,350,0.98,0.008743
+E-C-learning,Learning economic router,400,1.0,0.008318
+E-C-learning,Learning economic router,450,0.992,0.008141
+E-C-learning,Learning economic router,500,1.0,0.007764
+E-C-learning,Learning economic router,550,0.996,0.008216
+E-C-learning,Learning economic router,600,0.988,0.008084
+E-D-recursive,Learning + recursive delegation,50,0.856,0.011907
+E-D-recursive,Learning + recursive delegation,100,0.92,0.010006
+E-D-recursive,Learning + recursive delegation,150,0.92,0.009871
+E-D-recursive,Learning + recursive delegation,200,0.948,0.00985
+E-D-recursive,Learning + recursive delegation,250,0.976,0.00843
+E-D-recursive,Learning + recursive delegation,300,0.976,0.008172
+E-D-recursive,Learning + recursive delegation,350,0.976,0.008447
+E-D-recursive,Learning + recursive delegation,400,0.996,0.008427
+E-D-recursive,Learning + recursive delegation,450,0.992,0.0076
+E-D-recursive,Learning + recursive delegation,500,0.996,0.007767
+E-D-recursive,Learning + recursive delegation,550,1.0,0.00806
+E-D-recursive,Learning + recursive delegation,600,0.996,0.007999
+ORACLE,Oracle (knows true quality),50,1.0,0.004654
+ORACLE,Oracle (knows true quality),100,1.0,0.004221
+ORACLE,Oracle (knows true quality),150,1.0,0.004323
+ORACLE,Oracle (knows true quality),200,1.0,0.004592
+ORACLE,Oracle (knows true quality),250,1.0,0.003991
+ORACLE,Oracle (knows true quality),300,1.0,0.004054
+ORACLE,Oracle (knows true quality),350,1.0,0.004327
+ORACLE,Oracle (knows true quality),400,1.0,0.004504
+ORACLE,Oracle (knows true quality),450,1.0,0.004329
+ORACLE,Oracle (knows true quality),500,1.0,0.004257
+ORACLE,Oracle (knows true quality),550,1.0,0.004404
+ORACLE,Oracle (knows true quality),600,1.0,0.004584

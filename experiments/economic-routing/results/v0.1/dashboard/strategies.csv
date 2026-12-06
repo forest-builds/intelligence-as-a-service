@@ -1,0 +1,10 @@
+strategy,label,success_rate,cost_per_correct,delta_cost_pct,delta_ci_low_pct,delta_ci_high_pct,harmful,verification_share,net_value,regret_per_task
+A-static-pro,Static: best specialist,1.0,0.009607,0,0,0,0,0.0,334.34,0.00538
+A-static-generalist,Static: generalist model,0.5947,0.008077,-15.9,-19.4,-12.2,608,0.0,-41.54,0.25597
+B-fixed-cascade,Fixed cascade (always verify),0.7767,0.013354,39.0,32.4,45.7,0,0.23,279.04,0.04225
+C-capability-aware,Trusts claimed quality,0.3447,0.004181,-56.5,-59.4,-53.1,983,0.0,-365.36,0.47185
+E-A-economic-claims,"Economic, trusts claims",0.3447,0.004181,-56.5,-59.3,-53.1,983,0.0,-365.36,0.47185
+E-B-econ-verify-claims,"Economic + verify, trusts claims",0.6767,0.010262,6.8,1.5,12.4,485,0.315,304.38,0.02535
+E-C-learning,Learning economic router,1.0,0.007169,-25.4,-28.1,-22.4,0,0.292,338.0,0.00295
+E-D-recursive,Learning + recursive delegation,1.0,0.006789,-29.3,-31.7,-26.6,0,0.335,338.57,0.00256
+ORACLE,Oracle (knows true quality),1.0,0.004224,-56.0,-58.0,-54.0,0,0.049,342.41,0.0

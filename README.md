@@ -45,15 +45,28 @@ delegation, **−29.3%**, with zero harmful deliveries. Routers that trust suppl
 expensive, and about 64% of the remaining gap to the oracle is verification spending. Details, CIs and negative
 results: [findings](docs/economic-intelligence/findings.md) · [report](experiments/economic-routing/results/v0.1/report.md).
 
+**v0.2 stress tests:**
+
+- **Imperfect verification narrows the thesis.** When hidden tests only spot-check, a seller that corrupts one
+  item gets through. At coverage ≤ 0.5, every learning router ships wrong outputs that static-pro never does. A
+  router that prices false passes cuts that harm 3–15× and nearly holds at 0.75 coverage (2 harmful in 600).
+- **Durable signed memory (SQLite, append-only, hash-chained)** cuts cost 12–24% against starting cold, but does
+  not beat static-pro over 150-task sessions.
+- **Escrow on verification** halves the trap seller's revenue while the router is learning, and changes nothing
+  after.
+- **Adapters bring in outside capabilities and payments without real money.** Archetype catalog entries can be
+  seen but never paid. The x402 adapter only builds testnet payment objects and moves no funds.
+
 ```bash
-pip install -r requirements.txt && python -m pytest -q tests
-python -m economic_intelligence.experiment      # reproduces results/v0.1 in ~50 s
+pip install -e . --no-build-isolation && python -m pytest -q
+python -m economic_intelligence.experiment      # reproduces results/v0.1, all studies, in ~100 s
+python -m economic_intelligence.dashboard       # CSVs for the dashboard
 ```
 
 Design docs: [architecture](docs/economic-intelligence/architecture.md) · [economic model](docs/economic-intelligence/economic-model.md) ·
 [hypotheses](docs/economic-intelligence/hypotheses.md) · [threat model](docs/economic-intelligence/threat-model.md) ·
 [constitution](docs/economic-intelligence/constitution.md) · [prior art (verified)](docs/economic-intelligence/research-landscape.md) ·
-[decision log](docs/economic-intelligence/decision-log.md) · [roadmap](docs/economic-intelligence/roadmap.md)
+[integrations](docs/economic-intelligence/integrations.md) · [decision log](docs/economic-intelligence/decision-log.md) · [roadmap](docs/economic-intelligence/roadmap.md)
 
 ---
 

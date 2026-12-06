@@ -62,6 +62,7 @@ Operate at the frontier of **converting model capability into measured value in 
 The cognitive-efficiency framework is being extended from single workflows to **economically coordinated
 computational work**: routing, verification economics, credit assignment, and governance for agents that buy work
 from each other. v0.1 is done and measured (see [findings](docs/economic-intelligence/findings.md)). The research
-roadmap lives in [docs/economic-intelligence/roadmap.md](docs/economic-intelligence/roadmap.md). Its next
-milestone: **do the verification economics survive imperfect verifiers and a live model?** Scope discipline is
+roadmap lives in [docs/economic-intelligence/roadmap.md](docs/economic-intelligence/roadmap.md). v0.2 answered
+its milestone: **verification economics survive only near-complete verification.** Gains break down at spot-check
+coverage ≤ 0.5. The φ-aware router nearly holds at 0.75. Next: make verification cheaper and more complete. Scope discipline is
 unchanged: synthetic and public data only, no token, no marketplace, no real-money autonomy.

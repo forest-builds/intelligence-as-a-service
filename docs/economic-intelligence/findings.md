@@ -93,6 +93,99 @@ depends on (a) price dispersion among suppliers, (b) verification that is cheap 
 (c) verification that is reliable. Where any of these fails, a well-chosen static configuration wins. The
 strongest next question is whether (c) survives contact with imperfect verifiers and real models (`roadmap.md`).
 
+## v0.2 extension results (2026-12-06)
+
+All numbers come from `experiments/economic-routing/results/v0.1/` (full rerun from a clean commit; the main
+table above is unchanged to the last digit). Each study is synthetic and uses 3 seeds unless stated.
+
+### Imperfect verification: the claim is falsified below near-complete coverage
+
+Hidden tests now inspect a random subset of items (coverage c). A strategic seller, `spot-gamer`, corrupts exactly
+one item, which is the hardest case for spot checks. The φ-aware router prices the false-pass rate
+φ = (n−k)/n into ENV1 and discounts passes that follow fails when learning.
+
+| coverage | learning router: Δ cost/correct, harmful | φ-aware router: Δ cost/correct, harmful |
+|---|---|---|
+| 1.00 | −27.8%, 0 | −27.8%, 0 |
+| 0.75 | −19.9%, 31 | −14.4% [−18, −10], 2 |
+| 0.50 | −17.2%, 121 | −8.8%, 32 |
+| 0.25 | −0.3%, 275 | +18.0%, 110 |
+
+Static-pro delivers 0 harmful outputs at every coverage (600 held-out tasks per cell).
+
+- **Below full coverage, no learning arm meets the falsification criterion.** That criterion needs lower cost,
+  success within 0.5 pp of static-pro, and no extra harm. Every cell at c ≤ 0.5 fails it, so per the roadmap the
+  thesis narrows to **domains with cheap, near-complete verifiers**.
+- **Being aware of false passes helps a lot, but it is not enough.** It cuts harm by 3–15× compared with the
+  unaware router.
+- **At c = 0.75 the aware router almost holds.** It delivers 2 harmful outputs out of 600, and its net value is
+  136.9 against 136.6 for static-pro. If the verifier's price scales with its coverage, net value is 137.2.
+  Whether that trade is acceptable is a policy decision about tolerable harm, not something the router can settle.
+- **The unaware router keeps buying from the strategic seller as coverage drops**: 173 purchases at full
+  coverage, 554 at c = 0.25. Partial audits are exploitable exactly as predicted.
+
+### Durable memory and compounding (6 sessions × 150 tasks; the market changes between sessions)
+
+| Arm | Success | Cost per correct | Harmful |
+|---|---|---|---|
+| Cold start every session | 0.909 | 0.01188 | 7 |
+| Persistent signed evidence (SQLite) | 0.972 | 0.00969 | 4 |
+| Persistent + decay 0.7 | 0.967 | 0.00977 | 2 |
+| static-pro | 1.000 | 0.00939 | 0 |
+
+- **Persistence pays off against starting cold.** Cost per correct falls 12–24% per session, and exploration
+  checks fall from about 430 to 30–100 per session.
+- **Persistence does not beat static-pro at this horizon.** With exploration on and only 150 tasks per session,
+  it loses on both cost and success.
+- **No stale-evidence penalty was detected.** The run had too few harmful outputs to tell the decay variants
+  apart.
+
+### Escrow-on-verification settlement (E-C-learning, 400 dev + 200 eval tasks per seed)
+
+| | pay per call | escrow |
+|---|---|---|
+| Cost per correct, dev | 0.00947 | 0.00866 (−8.5%) |
+| Cost per correct, eval (frozen router) | 0.00674 | 0.00674 |
+| Trap-seller revenue | 0.674 | 0.347 |
+
+- **Escrow pays for itself only while the router is still exploring.** It halves the trap seller's revenue, and
+  609 purchases were voided because they failed verification.
+- **Once the router has learned, escrow changes nothing.**
+- **Both settlement arms reconcile**, and provider balances match the receipts.
+- **The router does not yet price settlement terms** into its choices.
+- **An escrow failure mode remains under imperfect verification:** a wrong output that passes a spot check
+  still gets paid.
+
+### Cognitive-efficiency bridge: a metric finding
+
+Held-out outcomes were scored with the repo's own `evaluator.evaluate`. Two properties of the metric matter here:
+
+- **CE against no work ignores harm.** C-capability-aware scores 54.8, which is the best of any non-oracle arm,
+  even though it delivered 983 harmful outputs. That is because the ratio has no risk term. Risk is captured only
+  in `oav_usd` (−363 for that arm).
+- **CE against the reference is 0 when quality is equal.** E-C, E-D and the oracle all reach ΔV = 0 against
+  static-pro, so cost savings at equal quality never show up in CE.
+
+These are open issues in the CE framework (the next steps are to report CE together with risk and with ΔM).
+The economic extension's own metrics are not affected.
+
+### Adapters (integration, not results)
+
+- **Archetype adapter.** Archetype `search --json` output becomes `CapabilityDescriptor` claims with
+  `execution_mode=external`, which are refused before authorization and never paid. The sample data is real CLI
+  output generated from archetype's own offline fixtures.
+- **x402 settlement adapter.** It builds `PaymentRequirements` and authorization objects that follow the
+  specification. It is restricted to Base Sepolia and Avalanche Fuji, holds no wallet, and moves no funds.
+- **Live model provider.** It exists, but is gated by environment variable, cost-capped, and off by default. It
+  was not run in any reported result; `manifest.live = "none"`.
+
+### Updated verdict
+
+The thesis holds only in a narrower form. Economic routing with verification-gated learning wins when suppliers'
+prices differ, verification is cheap, **and verification is nearly complete (coverage ≥ ~0.75 with false-pass
+pricing)**. Below that, a well-chosen static specialist is both safer and about as cheap. The open question has
+moved from whether this works to how good verification can be made, and at what price.
+
 ## Candidate publication outline
 
 1. Problem: payment rails do not establish productive value. Formalise ENV with hard constraints.

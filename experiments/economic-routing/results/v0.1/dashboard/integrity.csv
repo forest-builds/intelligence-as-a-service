@@ -1,0 +1,7 @@
+check,label,value
+ledgers,Strategies whose ledgers all reconciled,9 of 9
+audit,Strategies whose audit chains all verified,9 of 9
+unauth,Unauthorized purchases blocked,4500
+replay,Replayed payments blocked,9000
+replay_spend,Money moved by replays,0
+forged,Forged evidence accepted,0

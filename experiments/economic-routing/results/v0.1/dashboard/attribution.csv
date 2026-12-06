@@ -1,0 +1,6 @@
+method,label,free_rider_share,duplicate_pair_share,sum_of_shares
+equal_split,Equal split,0.204,0.408,1.0
+cost_proportional,Pay by cost,0.024,0.853,1.0
+leave_one_out,Leave-one-out,0.0,0.005,0.639
+shapley_exact,Shapley (exact),0.0,0.367,1.0
+shapley_mc,Shapley (sampled),0.0,0.367,1.0

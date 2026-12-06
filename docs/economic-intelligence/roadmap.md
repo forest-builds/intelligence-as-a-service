@@ -48,12 +48,24 @@ Status as of v0.1 (this branch). "Done" means implemented, tested and run, and t
 Falsification: if gains disappear at coverage ≤ 0.5, the thesis narrows to "domains with cheap, near-complete
 verifiers", and that is worth knowing.
 
+**Status (2026-12-06): items 1 and 3 have been run, and the claim is falsified at c ≤ 0.5.** The φ-aware router
+nearly holds at 0.75. See `findings.md` §v0.2. Item 2 (the live model) is built but gated, and no live run has
+been made yet.
+
+## Next milestone (v0.3): make verification better rather than assume it
+
+Cheap verification that is close to complete is now the binding constraint. Next: (1) adaptive coverage, where
+spot-check size scales with risk and seller reputation; (2) a φ-aware Bayesian update in `learning.py` instead
+of the reweighting heuristic; (3) settlement terms priced in ENV, with escrow combined with partial verification;
+(4) one gated live-model run on a small budget, reported separately.
+
 ## After that (ordered, each one variable at a time)
 
-1. Durable evidence store (SQLite) and replay of experiment manifests.
-2. Archetype discovery adapter: map capgraph `capability_search` results to `CapabilityDescriptor` claims and
+1. ~~Durable evidence store (SQLite)~~ done (`memory.py`, compounding study). Replay of experiment manifests is still open.
+2. ~~Archetype discovery adapter~~ adapter done (`adapters/archetype.py`). Still open: map capgraph `capability_search` results to `CapabilityDescriptor` claims and
    measure how bad claims-only routing is on real capability data.
-3. Escrow-on-verification settlement path, then an x402 testnet adapter with restricted wallet permissions
+3. ~~Escrow-on-verification settlement path~~ done (`escrow_study.py`). Next: price settlement terms in the
+   router. Then an x402 testnet adapter (the object builder is done in `settlement.py`) with restricted wallet permissions
    (no real funds without explicit human authorization).
 4. Attribution-driven settlement, with a redundancy penalty, and its incentive properties.
 5. Contextual features beyond (category, difficulty); compare with a linear/Thompson contextual bandit only
