@@ -59,11 +59,11 @@ from __future__ import annotations
 import hashlib
 import math
 import time
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from typing import Any, Callable, Optional, Protocol, runtime_checkable
 
 from .contracts import LedgerEntry
-from .ledger import Ledger, LedgerError, to_micros
+from .ledger import Ledger, to_micros
 
 
 class SettlementError(Exception):

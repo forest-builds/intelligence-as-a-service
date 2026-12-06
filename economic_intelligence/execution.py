@@ -6,9 +6,18 @@ Executor.run() performs one task under governance:
 
 Settlement semantics (stated assumption): pay-on-delivery. A provider that is
 unavailable or crashes is not paid. A delivered but wrong output IS paid, as
-with x402's exact scheme, because payment does not imply correctness. An
-escrow-on-verification variant is provided in the ledger tests and documented
-as needing infrastructure beyond plain x402 (e.g. authCapture-style schemes).
+with x402's exact scheme, because payment does not imply correctness.
+
+Escrow terms (Pricing.terms == "escrow_on_verification"): when the router buys
+verification for such a purchase, the provider's price is only held inside the
+task reservation (authorize). It is settled to the seller (capture) only after
+a verification PASS; on FAIL the hold is voided, the seller receives nothing,
+and the receipt records cost 0. If the router does NOT verify an escrow-terms
+purchase there is no evidence to condition on, so it is paid on delivery like
+pay_per_call. Real-rail mapping: x402 authCapture (see settlement.py).
+
+Capabilities with execution_mode == external (declared in an external catalog,
+e.g. archetype) are refused before authorization and never paid.
 
 RecursiveCoordinator (Experiment D) splits a heterogeneous task by observable
 item difficulty into child tasks. A child inherits a strictly narrower policy
@@ -23,7 +32,7 @@ from dataclasses import dataclass, field
 from typing import Any, Optional
 
 from .capabilities import CapabilityRegistry
-from .contracts import (ExecutionReceipt, LearningObservation, RoutingDecision, TaskIntent,
+from .contracts import (ExecutionMode, ExecutionReceipt, LearningObservation, RoutingDecision, TaskIntent,
                         VerificationReceipt, digest, quote_price)
 from .governance import ExecutionContext, Governor, derive_child_policy
 from .ledger import InsufficientFunds, Ledger
@@ -63,6 +72,8 @@ class TaskOutcome:
     children: list["TaskOutcome"] = field(default_factory=list)
     child_indices: list[list[int]] = field(default_factory=list)
     trace_id: str = ""
+    escrow_captures: int = 0            # escrow-terms purchases paid after a verification pass
+    escrow_voids: int = 0               # escrow-terms holds released after a failed verification
 
     @property
     def cost(self) -> float:
@@ -113,6 +124,14 @@ class Executor:
             if dec.selected_capability_id is None:
                 break
             cap = self.registry.get(dec.selected_capability_id).desc
+            if cap.execution_mode is ExecutionMode.external:   # declared only: never authorize, never pay
+                out.denied += 1
+                excluded.add(cap.capability_id)
+                self.tracer.emit(ctx.trace_id, "governance.denied", dspan, capability=cap.capability_id,
+                                 reason="external capability: not executable in-process")
+                if len(excluded) > 25:
+                    break
+                continue
             vprice = self.verifier.price("hidden_tests") if dec.verify else 0.0
             price = quote_price(cap, task.context["n_items"])
             auth = self.governor.authorize_purchase(ctx, cap, price + vprice, task.budget_usd,
@@ -141,7 +160,8 @@ class Executor:
             out.receipts.append(rec)
             out.selected.append(cap.capability_id)
             out.sim_latency_ms += r.latency_ms
-            if cost > 0:
+            escrow = cost > 0 and dec.verify and cap.pricing.terms == "escrow_on_verification"
+            if cost > 0 and not escrow:
                 self.ledger.settle(res.reservation_id, f"external:provider:{cap.provider_id}", cost,
                                    key=f"{xid}:settle", auth=ctx.policy.digest, execution_id=xid)
                 self.receipt_costs[xid] = cost
@@ -185,6 +205,10 @@ class Executor:
                         out.predictions.append((cand.p_success, vr.verdict == "pass"))
                 self.tracer.emit(ctx.trace_id, "verification", dspan, verification_id=vr.verification_id,
                                  verdict=vr.verdict, cost_usd=vr.cost_usd)
+                if escrow:
+                    self._close_escrow(out, res.reservation_id, cap, xid, cost, vr.verdict == "pass", ctx, dspan)
+                    if vr.verdict != "pass":
+                        spent -= cost
                 if vr.verdict == "pass":
                     out.status, out.output, out.verified = "delivered", r.output, True
                     break
@@ -201,6 +225,22 @@ class Executor:
         self.tracer.emit(ctx.trace_id, "task.outcome", span, status=out.status, verified=out.verified,
                          cost_usd=round(out.cost, 6), graded_correct=out.correct)
         return out
+
+    def _close_escrow(self, out: TaskOutcome, rid: str, cap, xid: str, cost: float, passed: bool,
+                      ctx: ExecutionContext, dspan) -> None:
+        """Capture the held provider payment after a pass; void it (seller unpaid) after a fail."""
+        if passed:
+            self.ledger.settle(rid, f"external:provider:{cap.provider_id}", cost,
+                               key=f"{xid}:settle", auth=ctx.policy.digest, execution_id=xid)
+            self.receipt_costs[xid] = cost
+            out.provider_cost += cost
+            out.purchases += 1
+            out.escrow_captures += 1
+        else:
+            out.receipts[-1] = out.receipts[-1].model_copy(update={"cost_usd": 0.0})
+            out.escrow_voids += 1
+        self.tracer.emit(ctx.trace_id, "settlement.escrow", dspan, execution_id=xid,
+                         action="capture" if passed else "void", amount_usd=cost)
 
 
 class RecursiveCoordinator:
@@ -279,6 +319,8 @@ class RecursiveCoordinator:
                 setattr(out, k, getattr(out, k) + getattr(co, k))
             for k in ("purchases", "wasted_purchases", "verifications", "denied", "unauthorized_blocked"):
                 setattr(out, k, getattr(out, k) + getattr(co, k))
+            out.escrow_captures += co.escrow_captures
+            out.escrow_voids += co.escrow_voids
             out.predictions += co.predictions
             out.selected += co.selected
             if co.status != "delivered":
