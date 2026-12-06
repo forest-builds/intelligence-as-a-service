@@ -81,7 +81,7 @@ def export(summary: dict, out: str) -> list[str]:
         if key in summary and isinstance(summary[key], dict) and "rows" in summary[key]:
             rs = summary[key]["rows"]
             if rs:
-                hdr = list(rs[0].keys())
+                hdr = [h for h in rs[0] if not isinstance(rs[0][h], (dict, list))]
                 _w(os.path.join(out, f"{key}.csv"), hdr, [[r.get(h) for h in hdr] for r in rs])
                 written.append(f"{key}.csv")
     return written

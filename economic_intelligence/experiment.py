@@ -71,6 +71,11 @@ class Config:
     sensitivity_seeds: list[int] = field(default_factory=lambda: [0, 1])
     sensitivity_n_dev: int = 300
     sensitivity_n_eval: int = 200
+    # v0.2 studies (each also callable on its own; see their modules)
+    run_ce: bool = True
+    run_compounding: bool = False
+    run_imperfect_verification: bool = False
+    run_escrow: bool = False
 
 
 # ============================================================ task streams
@@ -346,6 +351,7 @@ def run_main(cfg: Config, out_dir: str, log=print) -> dict:
                             for s, v in integrity.items()}
     summary["learning_curves"] = curves
     summary["sample_trace"] = sample_trace
+    summary["_eval_outcomes"] = {s: per_strategy[s]["eval"] for s in cfg.strategies}
     return summary
 
 
@@ -532,6 +538,30 @@ def main(argv=None) -> None:
     if cfg.run_attribution:
         print("[attribution]")
         summary["attribution"] = run_attribution(cfg)
+    eval_outs = summary.pop("_eval_outcomes")
+    if cfg.run_ce:
+        from .ce_bridge import ce_table
+        print("[ce]")
+        summary["ce"] = {"rows": ce_table(eval_outs, cfg.reference, "ORACLE" if "ORACLE" in eval_outs else None)}
+    del eval_outs
+    if cfg.run_compounding:
+        from .compounding import run_compounding
+        print("[compounding]")
+        c = run_compounding(cfg)
+        c["rows"] = [{"arm": a, "session": k, **{h: v for h, v in m.items() if not isinstance(v, (dict, list))}}
+                     for a, per in c["per_session"].items() for k, m in per.items()]
+        summary["compounding"] = c
+    if cfg.run_imperfect_verification:
+        from .verification_study import run_imperfect_verification
+        print("[imperfect verification]")
+        summary["imperfect_verification"] = run_imperfect_verification(cfg)
+    if cfg.run_escrow:
+        from .escrow_study import run_escrow_study
+        print("[escrow]")
+        e = run_escrow_study(cfg)
+        e["rows"] = [{"terms": arm, "phase": ph, **{h: v for h, v in m.items() if not isinstance(v, (dict, list))}}
+                     for arm, phases in e["arms"].items() for ph, m in phases.items() if isinstance(m, dict)]
+        summary["escrow"] = e
     man["runtime_s"] = round(time.time() - t0, 1)
     trace = summary.pop("sample_trace")
     with open(os.path.join(a.out, "summary.json"), "w") as f:

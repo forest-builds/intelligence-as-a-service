@@ -39,5 +39,6 @@
   1
  ],
  "sensitivity_n_dev": 300,
- "sensitivity_n_eval": 200
+ "sensitivity_n_eval": 200,
+ "run_ce": true
 }

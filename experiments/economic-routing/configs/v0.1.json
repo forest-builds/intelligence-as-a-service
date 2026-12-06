@@ -44,5 +44,9 @@
   1
  ],
  "sensitivity_n_dev": 300,
- "sensitivity_n_eval": 200
+ "sensitivity_n_eval": 200,
+ "run_ce": true,
+ "run_compounding": true,
+ "run_imperfect_verification": true,
+ "run_escrow": true
 }

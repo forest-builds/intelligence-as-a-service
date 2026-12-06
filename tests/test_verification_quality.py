@@ -191,14 +191,16 @@ def test_reweighting_relabels_passes_after_fails_and_is_off_by_default():
     from economic_intelligence.contracts import LearningObservation
     w = _strategic_world(0.5)
     cap = w.registry.get("spot-gamer").desc
-    t, _ = make_task(w, "dates", "hard", seed=2)
+    t = next(t for t, _ in (make_task(w, "dates", "hard", seed=s) for s in range(50))
+             if t.context["n_items"] % 2 == 0)        # even n at coverage 0.5 -> phi = 0.5 exactly
+    assert w.verifier.phi(t.context["n_items"]) == pytest.approx(0.5)
 
     def obs(i, ok):
         return LearningObservation(observation_id=f"o{i}", task_id=t.task_id, category="dates", difficulty="hard",
                                    capability_id=cap.capability_id, capability_version=cap.version, alternatives=[],
                                    success=ok, verification_id=f"v{i}", verifier_id="verifier:hidden_tests",
                                    predicted_p=0.5, cost_usd=0.0, latency_ms=1, router_version="x", step=i,
-                                   signature="s")
+                                   signature="s", failure_class=None)
     seq = [True, False, True, True, False, True]
     for aware, expect in ((False, seq), (True, [True, False, False, True, False, False])):
         est = _FixedEstimator({})
@@ -206,10 +208,8 @@ def test_reweighting_relabels_passes_after_fails_and_is_off_by_default():
         r.decide(t, _ctx(w, t), set(), 0.0, random.Random(0))     # records n_items for phi
         for i, ok in enumerate(seq):
             r.observe(obs(i, ok), cap)
-        # phi = 0.5 at n=6 -> debt 1 per fail -> the next pass is counted as a failure
-        assert est.updates == (expect if t.context["n_items"] == 6 else est.updates)
-        if not aware:
-            assert est.updates == seq
+        # phi = 0.5 -> debt phi/(1-phi) = 1 per fail -> the next pass is counted as a failure
+        assert est.updates == expect
 
 
 def test_aware_router_reduces_harm_under_low_coverage_with_strategic_seller():

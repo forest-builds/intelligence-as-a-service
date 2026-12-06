@@ -94,6 +94,26 @@ def write_reports(summary: dict, manifest: dict, out_dir: str) -> None:
         for m in ("equal_split", "cost_proportional", "leave_one_out", "shapley_exact", "shapley_mc"):
             L.append(f"| {m} | {a[m]['free_rider']:.3f} | {a[m]['duplicate_pair']:.3f} | {a[m]['sum_vs_value']:.3f} |")
         L.append(f"\nMonte-Carlo Shapley (200 permutations), mean max-abs error vs exact: {a['_shapley_mc_max_abs_error_mean']:.4f}.\n")
+    if "ce" in summary:
+        L.append("\n## Cognitive-efficiency view (evaluator bridge)\n")
+        L.append("Held-out outcomes scored with the repo's own `evaluator.evaluate`. M = provider + verification/"
+                 "coordination spend; ΔV/CE are vs the reference arm on the same tasks; overuse is vs ORACLE.\n")
+        L.append("| Strategy | M (USD) | ΔV vs ref | CE vs ref | CE vs no work | Cost / verified success | Harmful |")
+        L.append("|---|---|---|---|---|---|---|")
+        fmt = lambda x, nd=4: "—" if x is None else f"{x:.{nd}f}"
+        for r in summary["ce"]["rows"]:
+            L.append(f"| {r['strategy']} | {fmt(r['m_usd'])} | {fmt(r['delta_v_vs_reference_usd'], 2)} | "
+                     f"{fmt(r['ce_vs_reference'], 1)} | {fmt(r['ce_vs_no_work'], 1)} | "
+                     f"{fmt(r['cost_per_verified_success_usd'], 5)} | {r['harmful_deliveries']} |")
+    if "compounding" in summary:
+        from .compounding import render_compounding_md
+        L.append("\n" + render_compounding_md(summary["compounding"]))
+    if "imperfect_verification" in summary:
+        from .verification_study import render_imperfect_verification_md
+        L.append("\n" + render_imperfect_verification_md(summary["imperfect_verification"]))
+    if "escrow" in summary:
+        from .escrow_study import render_escrow_md
+        L.append("\n" + render_escrow_md(summary["escrow"]))
     L.append("\n## Reproduce\n\n```bash\npip install -r requirements.txt\npython -m pytest -q tests\n"
              f"python -m economic_intelligence.experiment --config {manifest['config_path']} --out {out_dir}\n```\n")
     with open(os.path.join(out_dir, "report.md"), "w") as f:
