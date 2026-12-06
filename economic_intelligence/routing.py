@@ -18,6 +18,34 @@ When exploring, the learning router also verifies purely for information: the
 first `info_n` uses of a (capability, context) cell, plus a random `audit_rate`
 of the rest. An unverified outcome yields no evidence, so verification is the
 price of learning.
+
+Imperfect verification (v0.2, opt-in with assume_perfect_verifier=False)
+------------------------------------------------------------------------
+A spot-checking verifier (coverage c < 1) passes a wrong output with probability
+phi (the false-pass rate). ENV1 then becomes
+    ENV1 = p*V - price - c_v - (1-p)*phi*L + (1-p)*(1-phi)*R
+because a wrong output that slips through is delivered (loss L) and only a caught
+one triggers the retry. phi comes from the verifier: phi = Verifier.phi(n, m).
+Approximation: the router does not know how many items W of a wrong output are
+wrong. By default (wrong_items_mean=None) it assumes the adversarial case W=1,
+giving the exact hypergeometric phi = (n-k)/n with k = max(1, round(c*n)) items
+inspected; with wrong_items_mean=m it uses W = 1 + Poisson(m-1) and
+phi ~= E[(1-k/n)^W] = (1-k/n)*exp(-(m-1)*k/n). W=1 is conservative for honest
+noisy suppliers (they usually get several items wrong) and exact for a seller that
+corrupts a single item. The retry lookahead uses the same phi.
+
+Learning weighting. Under imperfect verification a "pass" is weaker evidence than
+a "fail" (fails are never false; passes are false with prob phi). learning.py is
+unchanged, so the weighting lives in EconomicRouter.observe: a pass whose receipt
+confidence is q = k/n (P(a single wrong item is caught)) is forwarded to the
+estimator only with probability q (a dedicated, seeded RNG; fails are always
+forwarded). This thins optimistic evidence in proportion to how little the
+verifier could see. It is a heuristic, not the Bayesian update (likelihood ratio
+1/phi for a pass), which is non-conjugate for the Beta posterior.
+TODO(learning.py): replace pass-thinning with a fractional/likelihood-weighted
+update carrying the receipt confidence on LearningObservation.
+With assume_perfect_verifier=True (default) all of this is off and decisions are
+exactly v0.1.
 """
 from __future__ import annotations
 
@@ -106,8 +134,16 @@ class EconomicRouter(Router):
     learns = True
 
     def __init__(self, registry, verifier, estimator, *, name: str, verification: str = "expected_loss",
-                 explore: bool = False, info_n: int = 3, audit_rate: float = 0.05, lookahead: bool = True):
+                 explore: bool = False, info_n: int = 3, audit_rate: float = 0.05, lookahead: bool = True,
+                 assume_perfect_verifier: bool = True, wrong_items_mean: Optional[float] = None,
+                 weight_passes_by_confidence: bool = True, learning_seed: int = 0):
         super().__init__(registry, verifier)
+        self.assume_perfect_verifier = assume_perfect_verifier
+        self.wrong_items_mean = wrong_items_mean
+        self.weight_passes_by_confidence = weight_passes_by_confidence
+        self._thin_rng = random.Random(f"pass-thinning:{learning_seed}")
+        self._task_n: dict[str, int] = {}
+        self.passes_skipped = 0
         assert verification in ("none", "expected_loss", "always")
         self.estimator = estimator
         self.name = name
@@ -140,12 +176,28 @@ class EconomicRouter(Router):
         return why
 
     def observe(self, obs, cap) -> None:
+        if (not self.assume_perfect_verifier and self.weight_passes_by_confidence and obs.success
+                and not self.verifier.is_perfect):
+            n = self._task_n.get(obs.task_id)
+            conf = self.verifier.confidence(n) if n else self.verifier.coverage_for("hidden_tests")
+            if self._thin_rng.random() >= conf:
+                self.passes_skipped += 1
+                return
         self.estimator.update(obs, cap)
 
+    def phi(self, n_items: int) -> float:
+        """False-pass rate assumed in ENV1 (0 when the router assumes a perfect verifier)."""
+        if self.assume_perfect_verifier:
+            return 0.0
+        return self.verifier.phi(n_items, self.wrong_items_mean)
+
     # --------------------------------------------------------------- objective
-    def _env(self, p, V, L, price, cv, R):
+    def _env(self, p, V, L, price, cv, R, phi: float = 0.0):
         env0 = p * V - (1 - p) * L - price
-        env1 = p * V - price - cv + (1 - p) * R
+        if self.assume_perfect_verifier:
+            env1 = p * V - price - cv + (1 - p) * R
+        else:
+            env1 = p * V - price - cv - (1 - p) * phi * L + (1 - p) * (1 - phi) * R
         return env0, env1
 
     def observe_availability(self, cap_id: str, delivered: bool) -> None:
@@ -167,6 +219,9 @@ class EconomicRouter(Router):
         feasible = [i for i in infos if not i[1]]
 
         n_items = task.context["n_items"]
+        phi = self.phi(n_items)
+        if not self.assume_perfect_verifier:
+            self._task_n[task.task_id] = n_items
 
         def retry_value(exclude_id: str, budget_left: float) -> float:
             if not self.lookahead or attempts_left <= 1:
@@ -177,7 +232,7 @@ class EconomicRouter(Router):
                 if c.capability_id == exclude_id or pr > budget_left:
                     continue
                 e0 = mean * V - (1 - mean) * L - pr
-                e1 = mean * V - pr - cv
+                e1 = mean * V - pr - cv - (1 - mean) * phi * L
                 best = max(best, e0, e1 if pr + cv <= budget_left else -1e9)
             return best
 
@@ -187,7 +242,7 @@ class EconomicRouter(Router):
             price = quote_price(c, n_items)
             can_verify = not rej and spent + price + cv <= budget_cap + 1e-12
             R = retry_value(c.capability_id, budget_cap - spent - price - cv) if can_verify else 0.0
-            env0, env1 = self._env(p, V, L, price, cv, R)
+            env0, env1 = self._env(p, V, L, price, cv, R, phi)
             if self.verification == "none" or not can_verify:
                 verify, env = False, env0
             elif self.verification == "always":
@@ -209,4 +264,9 @@ class EconomicRouter(Router):
                 "budget_remaining_usd": round(budget_cap - spent, 6)}
         why = (f"max ENV={env:.4f} via {sel} (verify={verify})" if sel else
                "abstain: no feasible candidate with positive expected net value")
+        if not self.assume_perfect_verifier:
+            conf = self.verifier.confidence(n_items)
+            cons.update(verifier_coverage=self.verifier.coverage_for("hidden_tests"),
+                        verifier_confidence=round(conf, 4), false_pass_phi=round(phi, 4))
+            why += f"; verifier coverage={self.verifier.coverage_for('hidden_tests'):.2f} confidence={conf:.2f} phi={phi:.2f}"
         return self._decision(task, rng, cands, sel, verify, env if sel else None, cons, why)

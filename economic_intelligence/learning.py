@@ -164,6 +164,28 @@ class BetaEstimator:
         c.a = self.gamma * c.a + (1.0 if obs.success else 0.0)
         c.b = self.gamma * c.b + (0.0 if obs.success else 1.0)
 
+    # ---- additive helpers for durable memory (memory.SQLiteEvidenceStore.replay_into) ----
+    def snapshot(self) -> dict[tuple[str, str, str], tuple[float, float, str]]:
+        """Plain copy of the quality cells: key -> (a, b, version). For tests and diagnostics."""
+        return {k: (c.a, c.b, c.version) for k, c in self.cells.items()}
+
+    def decay_all(self, factor: float) -> None:
+        """Multiply every quality cell's pseudo-counts by `factor` (session-level staleness)."""
+        for c in self.cells.values():
+            c.a *= factor
+            c.b *= factor
+
+    def rebase_versions(self, current_versions: dict[str, str]) -> None:
+        """Discount cells whose evidence is for a version other than the currently advertised one,
+        and relabel them to the current version. Same discount as a version change in update(),
+        but applied eagerly, so stale evidence also stops entering the pooled cross-difficulty prior."""
+        for (cid, _, _), c in self.cells.items():
+            cur = current_versions.get(cid)
+            if cur is not None and c.version and c.version != cur:
+                c.a *= self.version_discount
+                c.b *= self.version_discount
+                c.version = cur
+
 
 def brier(preds: list[float], outcomes: list[bool]) -> Optional[float]:
     if not preds:

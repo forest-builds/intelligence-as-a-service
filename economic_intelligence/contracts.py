@@ -41,6 +41,7 @@ class ExecutionMode(str, Enum):
     deterministic = "deterministic"  # real local code, exact
     simulated = "simulated"          # stand-in for a paid model; behaviour is synthetic
     live = "live"                    # real external call (none enabled in v0.1)
+    external = "external"            # declared in an external catalog; NOT executable in-process, never paid
 
 
 class TaskIntent(_Contract):
