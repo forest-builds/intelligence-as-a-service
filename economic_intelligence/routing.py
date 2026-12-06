@@ -35,15 +35,24 @@ noisy suppliers (they usually get several items wrong) and exact for a seller th
 corrupts a single item. The retry lookahead uses the same phi.
 
 Learning weighting. Under imperfect verification a "pass" is weaker evidence than
-a "fail" (fails are never false; passes are false with prob phi). learning.py is
-unchanged, so the weighting lives in EconomicRouter.observe: a pass whose receipt
-confidence is q = k/n (P(a single wrong item is caught)) is forwarded to the
-estimator only with probability q (a dedicated, seeded RNG; fails are always
-forwarded). This thins optimistic evidence in proportion to how little the
-verifier could see. It is a heuristic, not the Bayesian update (likelihood ratio
-1/phi for a pass), which is non-conjugate for the Beta posterior.
-TODO(learning.py): replace pass-thinning with a fractional/likelihood-weighted
-update carrying the receipt confidence on LearningObservation.
+a "fail" (fails are never false; passes are false with prob phi), so a learner fed
+raw verdicts converges to the OBSERVED pass rate q = p + (1-p)*phi, not to p.
+learning.py is unchanged, so the correction lives in EconomicRouter.observe
+(option pass_evidence; the signed evidence store always keeps the true verdicts,
+only the router's own estimator input is adjusted):
+  * "reweight" (default for the aware router): moment-matching relabel. Of N
+    verified outcomes, F fails imply F/(1-phi) wrong outputs, so each fail adds a
+    per-cell "debt" of phi/(1-phi) and the next passes in that cell are fed to the
+    estimator as fails while the debt is >= 1. In expectation the estimator then
+    counts N*p successes and N*(1-p) failures, while its claim/pooled prior keeps
+    meaning a prior on p. Exact for a one-item corrupter (phi is W=1); conservative
+    for suppliers whose wrong outputs have several wrong items. Deterministic.
+  * "thin": a pass with receipt confidence k/n is forwarded to the estimator only
+    with probability k/n (seeded RNG; fails always forwarded). Heuristic down-weighting.
+  * "none": ENV1 false-pass term only.
+The receipt confidence and phi are recorded in each decision's constraint_evaluation
+and rationale. TODO(learning.py): a proper likelihood-weighted update (a pass has
+likelihood ratio 1/phi), carrying the receipt confidence on LearningObservation.
 With assume_perfect_verifier=True (default) all of this is off and decisions are
 exactly v0.1.
 """
@@ -136,11 +145,14 @@ class EconomicRouter(Router):
     def __init__(self, registry, verifier, estimator, *, name: str, verification: str = "expected_loss",
                  explore: bool = False, info_n: int = 3, audit_rate: float = 0.05, lookahead: bool = True,
                  assume_perfect_verifier: bool = True, wrong_items_mean: Optional[float] = None,
-                 weight_passes_by_confidence: bool = True, learning_seed: int = 0):
+                 pass_evidence: str = "reweight", learning_seed: int = 0):
         super().__init__(registry, verifier)
         self.assume_perfect_verifier = assume_perfect_verifier
         self.wrong_items_mean = wrong_items_mean
-        self.weight_passes_by_confidence = weight_passes_by_confidence
+        assert pass_evidence in ("reweight", "thin", "none")
+        self._debt: dict[tuple, float] = {}
+        self.passes_relabelled = 0
+        self.pass_evidence = pass_evidence
         self._thin_rng = random.Random(f"pass-thinning:{learning_seed}")
         self._task_n: dict[str, int] = {}
         self.passes_skipped = 0
@@ -176,13 +188,26 @@ class EconomicRouter(Router):
         return why
 
     def observe(self, obs, cap) -> None:
-        if (not self.assume_perfect_verifier and self.weight_passes_by_confidence and obs.success
-                and not self.verifier.is_perfect):
-            n = self._task_n.get(obs.task_id)
+        if self.assume_perfect_verifier or self.pass_evidence == "none" or self.verifier.is_perfect:
+            self.estimator.update(obs, cap)
+            return
+        n = self._task_n.get(obs.task_id)
+        if self.pass_evidence == "thin":
             conf = self.verifier.confidence(n) if n else self.verifier.coverage_for("hidden_tests")
-            if self._thin_rng.random() >= conf:
+            if obs.success and self._thin_rng.random() >= conf:
                 self.passes_skipped += 1
                 return
+            self.estimator.update(obs, cap)
+            return
+        # "reweight": moment-matching relabel of passes as fails (see module docstring)
+        key = (obs.capability_id, obs.capability_version, obs.category, obs.difficulty)
+        phi = self.verifier.phi(n, self.wrong_items_mean) if n else self.verifier.phi(6, self.wrong_items_mean)
+        if not obs.success:
+            self._debt[key] = self._debt.get(key, 0.0) + phi / (1 - phi)
+        elif self._debt.get(key, 0.0) >= 1.0 - 1e-9:
+            self._debt[key] -= 1.0
+            self.passes_relabelled += 1
+            obs = obs.model_copy(update={"success": False, "failure_class": "relabelled_false_pass_estimate"})
         self.estimator.update(obs, cap)
 
     def phi(self, n_items: int) -> float:
@@ -208,6 +233,10 @@ class EconomicRouter(Router):
         cv = self.verifier.price("hidden_tests")
         fctx = {"category": task.category, "difficulty": task.context["difficulty"]}
         pool = [c for c in self.registry.discover(task.category) if c.capability_id not in excluded]
+        n_items = task.context["n_items"]
+        phi = self.phi(n_items)
+        if not self.assume_perfect_verifier:
+            self._task_n[task.task_id] = n_items
         infos = []
         for c in pool:
             rej = self.constraint_check(c, task, ctx, spent, 0.0)
@@ -218,10 +247,6 @@ class EconomicRouter(Router):
             infos.append((c, rej, mean, sd, n, p_sel))
         feasible = [i for i in infos if not i[1]]
 
-        n_items = task.context["n_items"]
-        phi = self.phi(n_items)
-        if not self.assume_perfect_verifier:
-            self._task_n[task.task_id] = n_items
 
         def retry_value(exclude_id: str, budget_left: float) -> float:
             if not self.lookahead or attempts_left <= 1:
