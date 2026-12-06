@@ -10,8 +10,11 @@ import json
 import os
 import sys
 
-sys.path.insert(0, os.path.dirname(__file__))
-from evaluate import WorkflowRun, evaluate  # noqa: E402
+try:  # package import (pytest from the repo root, or after `pip install -e .`)
+    from evaluator.evaluate import WorkflowRun, evaluate
+except ImportError:  # plain script: python evaluator/test_evaluate.py
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from evaluate import WorkflowRun, evaluate  # noqa: E402
 
 HERE = os.path.dirname(__file__)
 
@@ -45,14 +48,10 @@ def test_paper_section_6():
         actual = r[key]
         if not approx(actual, expected):
             failures.append(f"  {key}: expected {expected}, got {actual}")
-    if failures:
-        print("FAIL — evaluator diverged from paper §6:")
-        print("\n".join(failures))
-        return False
+    assert not failures, "evaluator diverged from paper §6:\n" + "\n".join(failures)
     print("PASS — evaluator reproduces paper §6 exactly:")
     for key in checks:
         print(f"  {key} = {r[key]}")
-    return True
 
 
 def test_behavioral_log_estimation():
@@ -74,11 +73,20 @@ def test_behavioral_log_estimation():
     # q = mean(0.9, 0.5, 0.0) = 0.4667 ; d = 2/3 = 0.667
     ok = approx(r["q"], 0.467, 0.01) and approx(r["d"], 0.667, 0.01)
     print(f"{'PASS' if ok else 'FAIL'} — behavioral log estimation: q={r['q']}, d={r['d']}")
-    return ok
+    assert ok, f"behavioral log estimation: q={r['q']}, d={r['d']}"
+
+
+def _run(test) -> bool:
+    try:
+        test()
+        return True
+    except AssertionError as e:
+        print(f"FAIL — {test.__name__}: {e}")
+        return False
 
 
 if __name__ == "__main__":
-    results = [test_paper_section_6(), test_behavioral_log_estimation()]
+    results = [_run(test_paper_section_6), _run(test_behavioral_log_estimation)]
     print()
     if all(results):
         print(f"All {len(results)} tests passed.")

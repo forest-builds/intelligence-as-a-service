@@ -1,2 +1,5 @@
 pydantic>=2.6
 pytest>=8
+# Optional: install the repo as a package (evaluator + economic_intelligence importable from anywhere).
+# Offline-safe form (build isolation would need to download setuptools):
+#   pip install -e . --no-build-isolation

@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "intelligence-as-a-service"
+version = "0.1.0"
+description = "Cognitive Efficiency Lab: the CE evaluator plus the economic intelligence layer (verified, budgeted routing of machine cognition)"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { file = "LICENSE" }
+dependencies = ["pydantic>=2.6"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["economic_intelligence*", "evaluator*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests", "evaluator"]
+pythonpath = ["."]

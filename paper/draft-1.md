@@ -318,3 +318,33 @@ This paper can be treated as a pilot instance of its own framework — a transpa
 | **Human–AI Leverage** | $\Delta V / H$ | _[derive]_ | |
 
 Expected qualitative findings, to be confirmed: AI accelerates structure and drafting; citation verification remains a human-intensive bottleneck; AI generates useful candidate framings but unsupported claims must be removed. The value is not more words — it is a clearer, better-validated argument produced faster than the baseline.
+
+## Appendix B. Economic extension: from measuring workflows to allocating machine cognition (working draft)
+
+The body of this paper treats cognitive efficiency, $CE = \Delta V / M$, as a measurement of one workflow after the fact. The economic extension (`economic_intelligence/` in this repository) asks a forward-looking question: if machine cognition is *purchased* from many priced suppliers, *routed* by an agent under a budget, and *verified* before value is booked, can the allocation itself be improved by accumulated, verified evidence of past outcomes? In that setting $M$ stops being a single bill and becomes a portfolio of small purchases, and $\Delta V$ becomes something the allocator must earn task by task. That makes CE a quantity to optimize as well as one to report.
+
+**Mapping.** The bridge (`economic_intelligence/ce_bridge.py`) does not re-implement any formula. It maps execution records onto the same evaluator that reproduces §6, conservatively:
+
+| Paper quantity | Economic execution record |
+|---|---|
+| $V_{AI}$ | realized value: $\sum V$ over tasks delivered **and** graded correct |
+| Risk cost $R$ | $\sum L$ over tasks delivered but wrong (harm of an accepted wrong output) |
+| $M$ (token + infrastructure) | provider spend + verification spend + coordination overhead. Every term is metered machine work, so $M$ is the arm's full external machine spend |
+| Human hours $H$ | 0, because the principal is scripted. This is an omission, not a saving, and leverage is undefined |
+| Baseline | the realized value, cost and risk of a reference arm on the same tasks (e.g. a static premium configuration), or a "no-work" baseline (value 0, cost 0) |
+| Overuse penalty | $C_{AI}$ minus the $C_{AI}$ of an oracle-informed router on the same tasks |
+| $q$, $d$ | not mapped. Value is already graded, so applying them again would double-discount. Verification pass rate and delivery rate are reported as the nearest analogues |
+
+The rule against booking unvalidated output carries over directly: payment for a delivered output is not evidence that value was created. Only signed verification outcomes update the router's beliefs, and the bridge reports a strictly receipt-verified variant of $\Delta V$ alongside the graded one.
+
+**What v0.1 measured.** The benchmark is a synthetic market of priced capabilities (honest, mediocre, deceptive, overpriced, flaky and unauthorized suppliers), with five seeds and frozen held-out evaluation streams. The comparison is against the strongest static configuration.
+
+- A learning economic router, which buys verification only when expected loss justifies it, lowered cost per verified success by **25.4%** (95% CI −28.1% to −22.4%) with 100% success and zero harmful deliveries.
+- With bounded recursive delegation the reduction was **29.3%** (95% CI −31.7% to −26.6%), again at 100% success and zero harmful deliveries.
+- A router that trusts suppliers' *claims* instead of verified evidence produced **983 harmful deliveries**, because it repeatedly bought from the deceptive low-price supplier. Economic routing without evidence does worse than the static configuration.
+- About **64% of the remaining gap to the oracle is verification spend**, the price of learning and of insurance against wrong outputs.
+- The advantage **reverses** when the specialist supplier's price falls to ×0.25 (supplier prices converge) or when verification costs ×4. CE gains from routing are conditional on price dispersion and cheap verification. They are not a general property.
+
+In the paper's vocabulary, the extension operationalizes the claim that value comes from routing machine cognition to the right tasks and validating it. It also gives a concrete instance of an overuse penalty: spending on premium capability where a cheaper verified path achieves the same outcome.
+
+**Limitations.** The market, prices, task values and losses are synthetic. The verifier is perfect: hidden tests grade outputs exactly and verification never errs, which overstates the value of evidence relative to real settings where verifiers are noisy, expensive to build, or gameable. Human supervision cost is zero by construction. Suppliers do not adapt strategically to the router. The results are therefore an existence proof of the mechanism under stated assumptions, not an estimate of real-world CE gains. Full numbers, confidence intervals, negative results and the sensitivity sweep are in `docs/economic-intelligence/findings.md`.
