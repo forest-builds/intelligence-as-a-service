@@ -47,11 +47,15 @@
    1
   ],
   "sensitivity_n_dev": 300,
-  "sensitivity_n_eval": 200
+  "sensitivity_n_eval": 200,
+  "run_ce": true,
+  "run_compounding": true,
+  "run_imperfect_verification": true,
+  "run_escrow": true
  },
- "config_sha256": "76a1c69e63a591318d4b9061a09126e09f886d390e426c55c0e7a62fee14b0a3",
- "git_commit": "62f55620210b84f95b11f397af9e34203f85fc75",
- "git_dirty": true,
+ "config_sha256": "ac2e9f220e326bec2266c7006abb8a8039e6477cb66d81548bdbd9a30d558487",
+ "git_commit": "923e6990d69f3cd61fc7cb554e205b9ef5da21cf",
+ "git_dirty": false,
  "python": "3.13.18",
  "pydantic": "2.13.5",
  "platform": "Linux-6.18.44-fc-v1252-x86_64-with-glibc2.39",
@@ -63,6 +67,6 @@
   "live": "none"
  },
  "prices": "synthetic SIM-USD (see capabilities.MarketConfig, verification.VERIFIER_PRICES, experiment.RISK)",
- "started_utc": "2026-12-05T22:28:39Z",
- "runtime_s": 44.3
+ "started_utc": "2026-12-06T00:08:47Z",
+ "runtime_s": 97.7
 }
